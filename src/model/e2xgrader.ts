@@ -53,6 +53,11 @@ export namespace E2xGraderMetadata {
      * id of the task that is parent of this task
      */
     parent_id?: string;
+
+    /**
+     * color of the task in hex-representation
+     */
+    color: string;
   }
 
   /**
@@ -77,11 +82,13 @@ export namespace E2xGraderMetadata {
     id?: string;
     name?: string;
     parent_id?: string;
+    color?: string
   }): E2xGraderMetadata.IE2xGraderTaskMetadata {
     return {
       id: initialValues?.id ?? getNewTaskId(),
       name: initialValues?.name ?? '',
-      parent_id: initialValues?.parent_id ?? undefined
+      parent_id: initialValues?.parent_id ?? undefined,
+      color: initialValues?.color ?? ''
     };
   }
 }
