@@ -78,7 +78,7 @@ export class ToolbarDropdownComponent extends ReactWidget {
             {this._props.dropdownItems.map(itemProps => {
               if (itemProps.type === 'command') {
                 return (
-                  <li onClick={() => this.closeDropdownMenu()}>
+                  <li onClick={() => this.closeDropdownMenu()} key={itemProps.id} >
                     <CommandToolbarButtonComponent
                       {...{
                         ...itemProps,
@@ -86,7 +86,8 @@ export class ToolbarDropdownComponent extends ReactWidget {
                           caption: Private.resolveString(
                             itemProps.caption,
                             itemProps.args
-                          )
+                          ),
+                          id: itemProps.commandId
                         }
                       }}
                     />
@@ -126,6 +127,7 @@ export namespace ToolbarDropdownComponent {
     label?: string | CommandRegistry.CommandFunc<string>;
     caption?: string | CommandRegistry.CommandFunc<string>;
     commands: CommandRegistry;
+    commandId: string;
     type: 'command';
   }
 
