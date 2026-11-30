@@ -89,38 +89,39 @@ export function createDefaultFactory(
             .filter(val => !!val)
             .map((item: ExamToolbarRegistry.IDropdownItemWidget) => {
               const {
-                    id: cId,
-                    command: cCommand,
-                    args: cArgs,
-                    label: cLabel,
-                    caption: cCaption,
-                    type: cType,
-                    icon: cIcon,
-                    rank: cRank,
-                    disabled: cDisabled
-                  } = item;
+                id: cId,
+                command: cCommand,
+                args: cArgs,
+                label: cLabel,
+                caption: cCaption,
+                type: cType,
+                icon: cIcon,
+                rank: cRank,
+                disabled: cDisabled
+              } = item;
               const id: string = typeof cId === 'string' ? cId : '';
-              const commandId: string = typeof cCommand === 'string' ? cCommand : '';
-              const args = {toolbar: true, ...(cArgs as PartialJSONObject)};
+              const commandId: string =
+                typeof cCommand === 'string' ? cCommand : '';
+              const args = { toolbar: true, ...(cArgs as PartialJSONObject) };
               const icon = cIcon
-                  ? LabIcon.resolve({icon: cIcon as string})
-                  : undefined;
+                ? LabIcon.resolve({ icon: cIcon as string })
+                : undefined;
 
               const toolbar = (widget as any).toolbar as Toolbar;
 
               // If there is an icon, undefined label will result in no label
               // otherwise the label will be set using the setting or the command label
               const label:
-                  CommandRegistry.CommandFunc<string> | string | undefined =
-                  (icon ?? commands.icon(commandId, args))
-                      ? ((cLabel as
-                          | CommandRegistry.CommandFunc<string>
-                          | string
-                          | undefined) ?? '')
-                      : ((cLabel as
-                          | CommandRegistry.CommandFunc<string>
-                          | string
-                          | undefined) ?? undefined);
+                CommandRegistry.CommandFunc<string> | string | undefined =
+                (icon ?? commands.icon(commandId, args))
+                  ? ((cLabel as
+                      | CommandRegistry.CommandFunc<string>
+                      | string
+                      | undefined) ?? '')
+                  : ((cLabel as
+                      | CommandRegistry.CommandFunc<string>
+                      | string
+                      | undefined) ?? undefined);
               return {
                 commands,
                 id,
@@ -132,9 +133,9 @@ export function createDefaultFactory(
                 caption: cCaption as string | undefined,
                 noFocusOnClick: toolbar?.noFocusOnClick ?? false,
                 rank:
-                    typeof cRank === 'number'
-                        ? cRank
-                        : TOOLBAR_DROPDOWN_ITEM_DEFAULT_RANK,
+                  typeof cRank === 'number'
+                    ? cRank
+                    : TOOLBAR_DROPDOWN_ITEM_DEFAULT_RANK,
                 disabled: cDisabled === true
               };
             })

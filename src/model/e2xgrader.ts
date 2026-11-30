@@ -83,17 +83,22 @@ export namespace E2xGraderMetadata {
     return UUID.uuid4();
   }
 
-  export function getNewTaskMetadata(initialValues?: {
-    id?: string;
-    name?: string;
-    parent_id?: string;
-  } & ({
-    color: string;
-    is_light_color: boolean;
-  } | {
-    color: undefined;
-    is_light_color: undefined;
-  })): E2xGraderMetadata.IE2xGraderTaskMetadata {
+  export function getNewTaskMetadata(
+    initialValues?: {
+      id?: string;
+      name?: string;
+      parent_id?: string;
+    } & (
+      | {
+          color: string;
+          is_light_color: boolean;
+        }
+      | {
+          color: undefined;
+          is_light_color: undefined;
+        }
+    )
+  ): E2xGraderMetadata.IE2xGraderTaskMetadata {
     return {
       id: initialValues?.id ?? getNewTaskId(),
       name: initialValues?.name ?? '',
