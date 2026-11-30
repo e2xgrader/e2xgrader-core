@@ -53,6 +53,16 @@ export namespace E2xGraderMetadata {
      * id of the task that is parent of this task
      */
     parent_id?: string;
+
+    /**
+     * color of the task in hex-representation
+     */
+    color: string;
+
+    /**
+     * true if the task color has a high contrast with dark colors (e.g. as a text color on top)
+     */
+    is_light_color: boolean;
   }
 
   /**
@@ -73,15 +83,28 @@ export namespace E2xGraderMetadata {
     return UUID.uuid4();
   }
 
-  export function getNewTaskMetadata(initialValues?: {
-    id?: string;
-    name?: string;
-    parent_id?: string;
-  }): E2xGraderMetadata.IE2xGraderTaskMetadata {
+  export function getNewTaskMetadata(
+    initialValues?: {
+      id?: string;
+      name?: string;
+      parent_id?: string;
+    } & (
+      | {
+          color: string;
+          is_light_color: boolean;
+        }
+      | {
+          color: undefined;
+          is_light_color: undefined;
+        }
+    )
+  ): E2xGraderMetadata.IE2xGraderTaskMetadata {
     return {
       id: initialValues?.id ?? getNewTaskId(),
       name: initialValues?.name ?? '',
-      parent_id: initialValues?.parent_id ?? undefined
+      parent_id: initialValues?.parent_id ?? undefined,
+      color: initialValues?.color ?? '',
+      is_light_color: initialValues?.is_light_color ?? true
     };
   }
 }

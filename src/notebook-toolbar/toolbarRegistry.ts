@@ -87,9 +87,10 @@ export function createDefaultFactory(
           commands,
           dropdownItems: entries
             .filter(val => !!val)
-            .map((command: ExamToolbarRegistry.IDropdownItemWidget) => {
+            .map((item: ExamToolbarRegistry.IDropdownItemWidget) => {
               const {
-                command: cId,
+                id: cId,
+                command: cCommand,
                 args: cArgs,
                 label: cLabel,
                 caption: cCaption,
@@ -97,8 +98,10 @@ export function createDefaultFactory(
                 icon: cIcon,
                 rank: cRank,
                 disabled: cDisabled
-              } = command;
+              } = item;
               const id: string = typeof cId === 'string' ? cId : '';
+              const commandId: string =
+                typeof cCommand === 'string' ? cCommand : '';
               const args = { toolbar: true, ...(cArgs as PartialJSONObject) };
               const icon = cIcon
                 ? LabIcon.resolve({ icon: cIcon as string })
@@ -110,7 +113,7 @@ export function createDefaultFactory(
               // otherwise the label will be set using the setting or the command label
               const label:
                 CommandRegistry.CommandFunc<string> | string | undefined =
-                (icon ?? commands.icon(id, args))
+                (icon ?? commands.icon(commandId, args))
                   ? ((cLabel as
                       | CommandRegistry.CommandFunc<string>
                       | string
@@ -122,6 +125,7 @@ export function createDefaultFactory(
               return {
                 commands,
                 id,
+                commandId,
                 args,
                 icon,
                 label,
